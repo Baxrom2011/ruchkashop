@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060914">
+<title>PROJECT ALBERTA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1330'/><path d='M5 25L14 9l5 8 3-4 5 12z' fill='%233b82f6'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070f;--card:rgba(20,28,56,.55);--line:rgba(148,163,255,.14);--text:#e8ecff;--mute:#8d97c0;--blue:#3b82f6;--purple:#8b5cf6;--green:#34d399;--red:#fb7185;--amber:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;line-height:1.5;font-size:14px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 500px at 85% -5%,rgba(59,130,246,.22),transparent),radial-gradient(600px 500px at 0% 100%,rgba(139,92,246,.17),transparent),linear-gradient(180deg,#070b1a,#04050b)}
+aside{position:fixed;top:0;bottom:0;left:0;width:220px;padding:24px 14px;border-right:1px solid var(--line);background:rgba(6,9,20,.75);backdrop-filter:blur(16px);overflow-y:auto;z-index:5}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;padding:0 10px 22px}
+.brand b{display:block;font-size:22px;background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{display:flex;gap:11px;align-items:center;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:12px;font-weight:500;transition:.2s}
+nav a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+nav a.on{color:#fff;background:linear-gradient(90deg,rgba(59,130,246,.28),rgba(139,92,246,.14));box-shadow:inset 0 0 0 1px var(--line)}
+nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{margin-left:220px;padding:28px;max-width:1280px}
+#view{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:26px;letter-spacing:-.02em;margin-bottom:4px}
+h2{font-size:15px;margin-bottom:14px}
+.sub{color:var(--mute);margin-bottom:22px}
+.grid{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:repeat(12,1fr)}
+.card{grid-column:span 12;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(14px);transition:border-color .25s}
+.card:hover{border-color:rgba(148,163,255,.28)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.big{font-size:32px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.label{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.hero{background:linear-gradient(135deg,rgba(37,99,235,.3),rgba(124,58,237,.2))}
+.ring{--p:0;width:130px;aspect-ratio:1;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--blue) calc(var(--p)*.5%),var(--purple) calc(var(--p)*1%),rgba(255,255,255,.08) 0)}
+.ring span{width:104px;aspect-ratio:1;border-radius:50%;background:#0b1028;display:grid;place-items:center;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.ring.lg{width:190px}.ring.lg span{width:162px;font-size:34px}
+input,select,textarea,button{font:inherit;color:var(--text)}
+input,select,textarea{width:100%;background:rgba(3,6,16,.65);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color-scheme:dark}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+textarea{resize:vertical;min-height:80px}
+input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:var(--blue);padding:0}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:10px;padding:9px 16px;font-weight:600;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.1)}
+.pri{background:linear-gradient(90deg,var(--blue),var(--purple));border:0}
+.pri:hover{background:linear-gradient(90deg,#2f6fe0,#7a4be0)}
+.sm{padding:4px 10px;font-size:12px}
+.del{color:var(--red)}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+form.f label{display:grid;gap:4px;font-size:12px;color:var(--mute)}
+.wide{grid-column:1/-1}
+.row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row>.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.done .grow{color:var(--mute);text-decoration:line-through}
+.time{color:#93c5fd;font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+.tag{font-size:11px;padding:2px 9px;border-radius:99px;background:rgba(139,92,246,.2);color:#c4b5fd;white-space:nowrap}
+.g{color:var(--green)}.r{color:var(--red)}.a{color:var(--amber)}.mute{color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}
+.tabs button{white-space:nowrap}
+.bars{display:flex;gap:6px;align-items:flex-end;height:170px}
+.bars>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mute);gap:4px}
+.bars i{display:block;width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(var(--purple),var(--blue));transition:height .5s}
+.empty{color:var(--mute);text-align:center;padding:26px 8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal div{border:1px solid var(--line);border-radius:9px;padding:6px 2px;text-align:center;font-size:11px;min-height:48px}
+.cal div b{display:block;font-size:13px}
+.cal .now{border-color:var(--blue)}
+.note{border-left:3px solid var(--amber);padding:10px 14px;background:rgba(251,191,36,.08);border-radius:8px;color:#e9ddb4;margin-bottom:16px}
+details summary{cursor:pointer}
+details p{white-space:pre-wrap;color:var(--mute);margin-top:8px}
+a{color:#93c5fd}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple))}
+#toasts{position:fixed;right:16px;bottom:88px;display:grid;gap:8px;z-index:20;max-width:340px}
+.toast{background:#141c3d;border:1px solid var(--blue);border-radius:12px;padding:12px 16px;animation:in .3s;box-shadow:0 10px 40px #0008}
+dialog{margin:auto;background:#0e1430;color:var(--text);border:1px solid var(--blue);border-radius:20px;padding:30px;max-width:360px;text-align:center}
+dialog::backdrop{background:#000b}
+@media(max-width:1050px){.c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+@media(max-width:760px){
+ aside{top:auto;right:0;width:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line)}
+ .brand{display:none}
+ nav{display:flex;overflow-x:auto}
+ nav a{flex-direction:column;gap:3px;font-size:10px;padding:7px 10px;min-width:68px;white-space:nowrap}
+ main{margin:0;padding:18px 14px 100px}
+ .card{padding:16px}
+ .c3{grid-column:span 6}
+ .big{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside><div class="brand">PROJECT<b>ALBERTA</b></div><nav id="nav"></nav></aside>
+<main><div id="view"></div></main>
+<div id="toasts" role="status" aria-live="polite"></div>
+<dialog id="dlg"><h2 id="dlgT"></h2><p id="dlgB" class="sub"></p><form method="dialog"><button class="pri">Tushundim</button></form></dialog>
+
+<script>
+'use strict';
+/* ============ Yordamchi funksiyalar ============ */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>new Date(s+'T12:00:00');
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const lastDays=n=>Array.from({length:n},(_,i)=>addDays(today(),i-n+1));
+const short=s=>s.slice(8)+'.'+s.slice(5,7);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const half=x=>Math.round(x*2)/2;
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return pad(Math.floor(s/60))+':'+pad(s%60)};
+const words=t=>(t.trim().match(/[\p{L}\p{N}]+(?:['’‘ʻ-][\p{L}\p{N}]+)*/gu)||[]).length;
+
+/* ============ Ma'lumotlar ============ */
+const KEY='projectAlberta.v1';
+const APPS={pubg:{name:'PUBG',min:30},insta:{name:'Instagram',min:20}};
+const fresh=()=>({
+ v:1,start:today(),exam:'2027-05-01',
+ tasks:[
+  {id:'t1',start:'17:00',end:'17:20',title:"Lug'at (Vocabulary)"},
+  {id:'t2',start:'17:20',end:'17:55',title:'Reading'},
+  {id:'t3',start:'17:55',end:'18:30',title:'Writing'},
+  {id:'t4',start:'18:30',end:'18:55',title:'Listening yoki Speaking'},
+  {id:'t5',start:'18:55',end:'19:00',title:'Kunlik xulosa'}],
+ days:{},words:[],logs:{reading:[],listening:[]},writing:[],speaking:[],errors:[],bands:[],
+ draft:{task:'2',prompt:'',text:'',band:''},
+ topics:{
+  '1':['Your hometown','Work or studies','Daily routine','Hobbies','Weather'],
+  '2':['Describe a person who inspired you','Describe a place you want to visit','Describe a difficult skill you learned','Describe a book you enjoyed'],
+  '3':['How does technology change education?','Why do people study abroad?','Should governments invest more in libraries?']},
+ checks:{},milestones:[],
+ timers:{pubg:{used:{},offset:{},since:null,sessions:[]},insta:{used:{},offset:{},since:null,sessions:[]}},
+ reminders:[
+  {id:'study',time:'17:00',title:'IELTS vaqti',body:'Bugungi darsni boshlang.',on:true},
+  {id:'vocab',time:'20:00',title:"Lug'at takrorlash",body:"So'zlarni takrorlab oling.",on:true},
+  {id:'finish',time:'21:00',title:'Kunlik vazifalar',body:'Qolgan vazifalarni tekshiring.',on:true},
+  {id:'weekly',time:'19:30',title:'Haftalik xulosa',body:'Statistikani ko‘rib chiqing.',on:true}],
+ fired:{}
+});
+let storageOK=true,S;
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(valid(d))return Object.assign(fresh(),d);localStorage.setItem(KEY+'.broken',raw)}}
+ catch(e){storageOK=false}
+ return fresh();
+}
+function valid(d){
+ const f=fresh();
+ if(!d||d.v!==1||!Array.isArray(d.tasks))return false;
+ return Object.keys(f).every(k=>!(k in d)||f[k]===null||(Array.isArray(f[k])?Array.isArray(d[k]):typeof d[k]===typeof f[k]));
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}
+ catch(e){if(storageOK)toast("Saqlab bo'lmadi: brauzer xotirasi yopiq yoki to'lgan.");storageOK=false}
+}
+/* Har bir kun uchun vazifalar ro'yxati saqlanadi, shunda o'tkazib yuborilganlari ko'rinadi */
+function ensureDays(){
+ const t=today();
+ for(let d=S.start,i=0;d<=t&&i<1000;d=addDays(d,1),i++)
+  if(!S.days[d])S.days[d]={ids:S.tasks.map(x=>x.id),done:{},note:''};
+}
+function syncToday(){ensureDays();S.days[today()].ids=S.tasks.map(x=>x.id)}
+function dayStat(d){
+ const r=S.days[d];if(!r)return null;
+ const done=r.ids.filter(i=>r.done[i]).length;
+ return{done,total:r.ids.length,p:pct(done,r.ids.length)};
+}
+function streak(){
+ let d=today(),n=0;
+ if((dayStat(d)?.p||0)<80)d=addDays(d,-1);
+ while((dayStat(d)?.p||0)>=80){n++;d=addDays(d,-1)}
+ return n;
+}
+const dueWords=()=>S.words.filter(w=>w.due<=today());
+const acc=k=>{const l=S.logs[k];return l.length?pct(sum(l.map(x=>x.correct)),sum(l.map(x=>x.total))):null};
+const usedSec=(k,d)=>{const t=S.timers[k];let u=t.used[d]||0;if(d===today()&&t.since)u+=Math.min((Date.now()-t.since)/1000,left(k,true));return u};
+function left(k,committed){
+ const t=S.timers[k],d=t.since?iso(new Date(t.since)):today();
+ let used=(t.used[d]||0)-(t.offset[d]||0);
+ if(!committed&&t.since)used+=(Date.now()-t.since)/1000;
+ return Math.max(0,APPS[k].min*60-used);
+}
+
+/* ============ Umumiy UI bo'laklari ============ */
+const ICON={
+ dashboard:'<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/>',
+ planner:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
+ ielts:'<path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v14"/>',
+ vocab:'<path d="M4 19L9 5l5 14M6 14h6M15 9h5l-5 7h5"/>',
+ control:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+ alberta:'<path d="M3 20l7-13 4 7 2-3 5 9z"/>',
+ stats:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>'
+};
+const PAGES={dashboard:'Bosh sahifa',planner:'Reja',ielts:'IELTS',vocab:"Lug'at",control:'Nazorat',alberta:'Alberta',stats:'Statistika',settings:'Sozlamalar'};
+const head=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
+const card=(cls,title,body)=>`<section class="card ${cls}">${title?`<h2>${title}</h2>`:''}${body}</section>`;
+const stat=(label,val,extra='')=>card('c3','',`<div class="label">${label}</div><div class="big">${val}</div><div class="mute">${extra}</div>`);
+const empty=t=>`<div class="empty">${t}</div>`;
+const del=(list,id)=>`<button class="sm del" data-act="del" data-list="${list}" data-id="${esc(id)}" aria-label="O'chirish">✕</button>`;
+function bars(dates,vals,max,unit){
+ if(!vals.some(v=>v>0))return empty("Hali ma'lumot yo'q");
+ const m=max||Math.max(...vals.map(v=>v||0),1),step=Math.ceil(dates.length/10);
+ return `<div class="bars">${vals.map((v,i)=>`<div title="${short(dates[i])}: ${v??0}${unit}">${dates.length<=10&&v?`<span>${Math.round(v)}</span>`:''}<i style="height:${Math.min(100,(v||0)/m*100)*.78}%"></i><span>${(dates.length-1-i)%step===0?short(dates[i]).slice(0,dates.length>10?2:5):'&nbsp;'}</span></div>`).join('')}</div>`;
+}
+function taskRows(d){
+ const r=S.days[d];
+ const list=r.ids.map(id=>S.tasks.find(t=>t.id===id)).filter(Boolean).sort((a,b)=>a.start.localeCompare(b.start));
+ return list.map(t=>`<label class="row ${r.done[t.id]?'done':''}"><input type="checkbox" data-change="task" data-id="${esc(t.id)}" ${r.done[t.id]?'checked':''}><span class="time">${esc(t.start)}–${esc(t.end)}</span><span class="grow">${esc(t.title)}</span></label>`).join('')||empty("Vazifa yo'q. «Reja» bo'limida qo'shing.");
+}
+
+/* ============ Sahifalar ============ */
+const QUOTES=[
+ "Bugungi 2 soat — may oyidagi natijangiz.","Kayfiyatni kutmang, birinchi 5 daqiqani boshlang.",
+ "Har kungi oz harakat bir kunlik katta zo'riqishdan kuchli.","Xato daftari — eng arzon repetitoringiz.",
+ "Kecha qoldirgan bo'lsangiz, bugun qaytish kifoya.","Telefonni boshqa xonaga qo'ying, qolgani osonlashadi.",
+ "Maqsad uzoq, keyingi qadam esa juda yaqin."];
+let tab='reading',planView='day',topicPart='1',reveal=false;
+
+const V={
+dashboard(){
+ const t=today(),s=dayStat(t),days=Math.ceil((parse(S.exam)-parse(t))/864e5),w=lastDays(7);
+ return head('PROJECT ALBERTA',new Date().getDate()+'-'+['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'][new Date().getMonth()]+' '+new Date().getFullYear()+' · Asosiy maqsad: IELTS Academic 7.0+')+
+ `<div class="grid">${card('c8 hero','',`<div class="label">${esc(S.exam)} gacha</div><div class="big" style="font-size:52px">${Math.max(0,days)} kun</div><p>«${QUOTES[Math.floor(parse(t)/864e5)%QUOTES.length]}»</p>`)}
+ ${card('c4','',`<div class="ring" style="--p:${s.p}"><span>${s.p}%</span></div><p style="text-align:center;margin-top:10px" class="mute">Bugungi natija</p>`)}</div>
+ <div class="grid">${stat('Bajarildi',s.done)}${stat('Qoldi',s.total-s.done)}${stat('Seriya',streak()+' kun','80%+ bajarilgan kunlar')}${stat('Takrorlash',dueWords().length,"so'z kutmoqda")}</div>
+ <div class="grid">${card('c7','Bugungi jadval',taskRows(t))}${card('c5','Haftalik natija, %',bars(w,w.map(d=>dayStat(d)?.p),100,'%'))}</div>`;
+},
+planner(){
+ const t=today();let view='';
+ if(planView==='day'){
+  view=card('c7','Bugun',taskRows(t)+`<textarea data-input="note" placeholder="Kunlik xulosa: nima o'rgandim, nima qiyin bo'ldi?" style="margin-top:14px">${esc(S.days[t].note)}</textarea>`)+
+  card('c5','Jadvalni tahrirlash',S.tasks.map(x=>`<form class="row" data-form="edittask" data-id="${esc(x.id)}"><div class="grow f" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input class="wide" name="title" value="${esc(x.title)}" required maxlength="80" aria-label="Nomi"><input type="time" name="start" value="${esc(x.start)}" required aria-label="Boshlanishi"><input type="time" name="end" value="${esc(x.end)}" required aria-label="Tugashi"></div><div style="display:grid;gap:6px"><button class="sm">Saqlash</button>${del('tasks',x.id)}</div></form>`).join('')+
+  `<h2 style="margin-top:18px">Yangi vazifa</h2><form class="f" data-form="addtask"><input class="wide" name="title" placeholder="Vazifa nomi" required maxlength="80"><input type="time" name="start" required aria-label="Boshlanishi"><input type="time" name="end" required aria-label="Tugashi"><button class="pri">Qo'shish</button></form>`);
+ }else{
+  let cells='',dates;
+  if(planView==='week'){const mon=addDays(t,-((parse(t).getDay()+6)%7));dates=Array.from({length:7},(_,i)=>addDays(mon,i))}
+  else{const d=parse(t),n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),first=t.slice(0,8)+'01';dates=Array.from({length:n},(_,i)=>addDays(first,i));cells='<span></span>'.repeat((parse(first).getDay()+6)%7)}
+  cells+=dates.map(d=>{const s=d<=t&&d>=S.start?dayStat(d):null;return `<div class="${d===t?'now':''}"><b>${+d.slice(8)}</b>${s?`<span class="${s.p>=80?'g':s.p>0?'a':'r'}">${s.done}/${s.total}</span>`:'<span class="mute">—</span>'}</div>`}).join('');
+  const missed=dates.filter(d=>d<t&&d>=S.start).reduce((n,d)=>{const s=dayStat(d);return n+(s?s.total-s.done:0)},0);
+  view=card('',planView==='week'?'Shu hafta':'Shu oy',`<div class="cal">${['Du','Se','Ch','Pa','Ju','Sh','Ya'].map(x=>`<span class="label" style="text-align:center">${x}</span>`).join('')}${cells}</div><p style="margin-top:14px">O'tkazib yuborilgan vazifalar: <b class="r">${missed}</b></p>`);
+ }
+ return head('Kunlik reja','Vazifani bajargach belgilang — foiz avtomatik hisoblanadi.')+
+ `<div class="tabs">${[['day','Kun'],['week','Hafta'],['month','Oy']].map(([k,n])=>`<button class="${planView===k?'pri':''}" data-act="planview" data-v="${k}">${n}</button>`).join('')}</div><div class="grid">${view}</div>`;
+},
+ielts(){
+ const tabs=`<div class="tabs">${['reading','listening','writing','speaking','errors'].map(k=>`<button class="${tab===k?'pri':''}" data-act="tab" data-v="${k}">${k==='errors'?'Xato daftari':k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>`;
+ return head('IELTS tayyorgarlik',"To'rt ko'nikma bo'yicha mashq va xatolar.")+tabs+(tab==='writing'?writing():tab==='speaking'?speaking():tab==='errors'?errorsView():practice(tab));
+},
+vocab(){
+ const due=dueWords(),w=due[0],added=S.words.filter(x=>x.added===today()).length,week=lastDays(7);
+ const review=!w?empty(S.words.length?'Bugungi takrorlash tugadi 🎉':"Avval so'z qo'shing."):
+  `<div style="text-align:center;padding:10px"><div class="big">${esc(w.word)}</div><p class="mute">${esc(w.pron)}</p><button class="sm" data-act="say" data-id="${esc(w.id)}">🔊 Eshitish</button>${reveal?`<p style="font-size:20px;margin-top:14px">${esc(w.uz)}</p><p class="mute"><i>${esc(w.ex)}</i></p><div class="btns" style="justify-content:center;margin-top:14px"><button data-act="grade" data-ok="0" data-id="${esc(w.id)}" class="del">Qayta takrorlash</button><button data-act="grade" data-ok="1" data-id="${esc(w.id)}" class="pri">Bilaman</button></div>`:'<div style="margin-top:16px"><button class="pri" data-act="reveal">Javobni ko‘rsatish</button></div>'}</div>`;
+ return head("Lug'at","Kuniga 20 ta so'z. Oraliqli takrorlash: 1, 3, 7, 14, 30 kun.")+
+ `<div class="grid">${stat('Bugun qo‘shildi',added+' / 20',`<div class="bar"><i style="width:${Math.min(100,added*5)}%"></i></div>`)}${stat('Takrorlashda',due.length)}${stat("O'rganilgan",S.words.filter(x=>x.level>=1).length,'jami '+S.words.length)}${stat('Haftada qo‘shildi',S.words.filter(x=>week.includes(x.added)).length)}</div>
+ <div class="grid">${card('c6','Takrorlash',review)}${card('c6',"So'z qo'shish",`<form class="f" data-form="word"><label>Inglizcha<input name="word" required maxlength="60"></label><label>O'zbekcha<input name="uz" required maxlength="100"></label><label class="wide">Talaffuz (ixtiyoriy)<input name="pron" maxlength="60" placeholder="/ˈæn.ə.lɪt.ɪks/"></label><label class="wide">Misol gap<input name="ex" required maxlength="250"></label><button class="pri">Qo'shish</button><button type="button" data-act="seed">20 ta akademik so'z</button></form>`)}</div>
+ ${card('',"Barcha so'zlar",`<input data-input="search" placeholder="Qidirish…" aria-label="Qidirish">`+(S.words.slice().reverse().map(x=>`<div class="row word" data-q="${esc((x.word+' '+x.uz).toLowerCase())}"><span class="grow"><b>${esc(x.word)}</b> — ${esc(x.uz)} <span class="mute">${esc(x.pron)}</span><br><span class="mute">${esc(x.ex)}</span></span><span class="tag">${x.level>=1?"o'rganilgan":'takrorlash'} · ${short(x.due)}</span><button class="sm" data-act="say" data-id="${esc(x.id)}" aria-label="Eshitish">🔊</button>${del('words',x.id)}</div>`).join('')||empty("Lug'at bo'sh")))}`;
+},
+control(){
+ const w=lastDays(7);
+ return head('Ekran vaqti nazorati','PUBG va Instagram uchun kunlik limit.')+
+ `<div class="note">Bu sayt PUBG yoki Instagramni <b>bloklay olmaydi</b>. Taymer faqat vaqtni hisoblaydi. O'yinni ochishdan oldin «Boshlash», yopganda «Pauza» bosing. Haqiqiy blok uchun telefondagi Digital Wellbeing yoki Screen Time sozlamasidan foydalaning.</div>
+ <div class="grid">${Object.entries(APPS).map(([k,a])=>{const t=S.timers[k];return card('c6',a.name+' · '+a.min+' daqiqa',`<div class="ring lg" id="ring-${k}" style="--p:${100-left(k)/(a.min*60)*100}"><span id="time-${k}">${mmss(left(k))}</span></div><div class="btns" style="justify-content:center;margin:16px 0"><button class="pri" data-act="start" data-k="${k}" ${t.since||left(k)<=0?'disabled style="opacity:.4"':''}>Boshlash</button><button data-act="pause" data-k="${k}">Pauza</button><button data-act="reset" data-k="${k}">Reset</button></div><div class="label">Oxirgi 7 kun, daqiqa</div>${bars(w,w.map(d=>Math.round(usedSec(k,d)/60)),0,' daq')}<div class="label" style="margin-top:14px">Tugagan sessiyalar</div>${t.sessions.slice(-5).reverse().map(x=>`<div class="row"><span class="grow">${short(x.date)} ${esc(x.time)}</span><span class="tag">limit tugadi</span></div>`).join('')||empty('Hali yo‘q')}`)}).join('')}</div>`;
+},
+alberta(){
+ const cur=['reading','listening','writing','speaking'],b=S.bands[S.bands.length-1];
+ const overall=b?half(sum(cur.map(k=>b[k]))/4):null;
+ const groups={
+  'Ariza tayyorlash':[['a1','Dastur (program) tanlash'],['a2','Shu dasturning akademik talablarini tekshirish'],['a3','Maktab baholari (transkript) va tarjimalar'],['a4','Pasport muddatini tekshirish'],['a5','Onlayn ariza va to‘lov'],['a6','IELTS natijasini yuborish'],['a7','Study permit hujjatlarini o‘rganish']],
+  'Akademik maqsadlar':[['g1','Maktab o‘rtacha bahosini yuqori saqlash'],['g2','Dasturga kerakli fanlarni kuchaytirish'],['g3','Loyiha, olimpiada yoki volontyorlik tajribasi']],
+  'Grant va stipendiya':[['s1','uab.ca/awards sahifasini o‘rganish'],['s2','Stipendiya arizasi muddatini belgilash'],['s3','Insho (essay) qoralamasini yozish'],['s4','Tavsiyanoma beruvchilarni aniqlash'],['s5','O‘qish va yashash xarajatlarini hisoblash']]};
+ const all=Object.values(groups).flat(),total=all.length+S.milestones.length,done=all.filter(x=>S.checks[x[0]]).length+S.milestones.filter(m=>m.done).length;
+ return head('Alberta orzusi','University of Alberta · Edmonton, Kanada')+
+ `<div class="grid">${card('hero','Maqsad sari',`<div class="big">${pct(done,total)}%</div><div class="bar"><i style="width:${pct(done,total)}%"></i></div><span class="mute">${done} / ${total} qadam bajarildi</span>`)}</div>
+ <div class="note">Rasmiy sahifalardan 2026-yil 13-dekabrda olingan ma'lumot (bakalavriat). Sanalar va talablar o'zgarishi mumkin, o'zingiz qayta tekshiring. Qabul yoki stipendiya kafolatlanmaydi.</div>
+ <div class="grid">${card('c6','Universitet ma’lumoti (Fall 2027)',`<div class="row"><span class="grow">IELTS Academic minimum</span><b>6.5 (har bo'lim ≥ 6.0)</b></div><div class="row"><span class="grow">Ba'zi dasturlar (mas. Nursing) Speaking</span><b>7.5</b></div><div class="row"><span class="grow">Qabul arizasi (ko'p dasturlar)</span><b>1-mart 2027</b></div><div class="row"><span class="grow">Xalqaro stipendiya arizasi</span><b>10-yanvar 2027*</b></div><div class="row"><span class="grow">Til sertifikati topshirish</span><b>1-avgust 2027</b></div><p style="margin-top:10px">IELTS One Skill Retake qabul qilinmaydi.<br>* Universitet sahifalaridan birida 15-fevral ham ko‘rsatilgan. Xavfsizlik uchun erta sanani mo‘ljallang.</p><p><a href="https://www.ualberta.ca/admissions/how-to-apply/admission-requirements/language-requirements/index.html" target="_blank" rel="noopener">Til talablari</a> · <a href="https://www.ualberta.ca/admissions/how-to-apply/index.html" target="_blank" rel="noopener">Ariza</a> · <a href="https://www.ualberta.ca/awards/scholarships" target="_blank" rel="noopener">Stipendiyalar</a></p>`)}
+ ${card('c6','IELTS maqsad treker',`<div class="big">${overall??'—'} <span class="mute" style="font-size:15px">/ 7.0</span></div>${b?`<p class="${overall>=7&&cur.every(k=>b[k]>=6)?'g':'a'}">${cur.map(k=>k[0].toUpperCase()+': '+b[k]).join(' · ')} (${short(b.date)})</p>`:'<p class="mute">Mock test natijangizni kiriting.</p>'}<form class="f" data-form="band" style="margin-top:12px">${cur.map(k=>`<label>${k}<input type="number" name="${k}" min="0" max="9" step="0.5" required></label>`).join('')}<button class="pri">Saqlash</button></form>${S.bands.slice(-5).reverse().map(x=>`<div class="row"><span class="grow">${short(x.date)} — Overall ${half(sum(cur.map(k=>x[k]))/4)}</span>${del('bands',x.id)}</div>`).join('')}`)}</div>
+ <div class="grid">${Object.entries(groups).map(([n,l])=>card('c4',n,l.map(([id,x])=>`<label class="row ${S.checks[id]?'done':''}"><input type="checkbox" data-change="check" data-id="${id}" ${S.checks[id]?'checked':''}><span class="grow">${x}</span></label>`).join(''))).join('')}</div>
+ ${card('','Shaxsiy bosqichlar',S.milestones.map(m=>`<div class="row ${m.done?'done':''}"><input type="checkbox" data-change="mile" data-id="${esc(m.id)}" ${m.done?'checked':''} aria-label="Bajarildi"><span class="grow">${esc(m.title)}</span><span class="time">${esc(m.date)}</span>${del('milestones',m.id)}</div>`).join('')+`<form class="f" data-form="mile" style="margin-top:12px"><input name="title" placeholder="Masalan: birinchi to'liq mock test" required maxlength="120"><input type="date" name="date" required aria-label="Sana"><button class="pri">Qo'shish</button></form>`)}`;
+},
+stats(){
+ const w=lastDays(7),m=lastDays(30);
+ const logsOn=d=>['reading','listening'].reduce((n,k)=>n+S.logs[k].filter(x=>x.date===d).length,0)+S.writing.filter(x=>x.date===d).length+S.speaking.filter(x=>x.date===d).length;
+ const accOn=(k,d)=>{const l=S.logs[k].filter(x=>x.date===d);return l.length?pct(sum(l.map(x=>x.correct)),sum(l.map(x=>x.total))):null};
+ const avg=a=>{const v=a.map(dayStat).filter((s,i)=>s&&a[i]>=S.start);return v.length?Math.round(sum(v.map(s=>s.p))/v.length):0};
+ return head('Statistika','Faqat siz kiritgan haqiqiy ma’lumotlar.')+
+ `<div class="grid">${stat('7 kunlik o‘rtacha',avg(w)+'%')}${stat('30 kunlik o‘rtacha',avg(m)+'%')}${stat('Seriya',streak()+' kun')}${stat('Ekran (7 kun)',Math.round(sum(w.flatMap(d=>Object.keys(APPS).map(k=>usedSec(k,d))))/60)+' daq')}</div>
+ <div class="grid">${[
+  ['Kunlik unumdorlik (7 kun), %',w.map(d=>dayStat(d)?.p),w,100,'%'],
+  ['Oylik progress (30 kun), %',m.map(d=>dayStat(d)?.p),m,100,'%'],
+  ['IELTS mashqlari soni (30 kun)',m.map(logsOn),m,0,' ta'],
+  ["Qo'shilgan so'zlar (30 kun)",m.map(d=>S.words.filter(x=>x.added===d).length),m,0,' ta'],
+  ['Reading aniqligi, %',m.map(d=>accOn('reading',d)),m,100,'%'],
+  ['Listening aniqligi, %',m.map(d=>accOn('listening',d)),m,100,'%'],
+  ['Writing chastotasi (30 kun)',m.map(d=>S.writing.filter(x=>x.date===d).length),m,0,' ta'],
+  ['Ko‘ngilochar vaqt (30 kun), daqiqa',m.map(d=>Math.round((usedSec('pubg',d)+usedSec('insta',d))/60)),m,0,' daq']
+ ].map(([t,v,d,max,u])=>card('c6',t,bars(d,v,max,u))).join('')}</div>`;
+},
+settings(){
+ const perm='Notification' in window?Notification.permission:'unsupported';
+ const P={granted:'<span class="g">Ruxsat berilgan</span>',denied:'<span class="r">Bloklangan (brauzer sozlamasidan yoqing)</span>',default:'<span class="a">Ruxsat so‘ralmagan</span>',unsupported:'<span class="r">Bu brauzer qo‘llamaydi</span>'};
+ return head('Sozlamalar','Eslatmalar, maqsad sanasi va zaxira nusxa.')+
+ `<div class="note">Bitta HTML fayl sayt <b>yopiq paytda push yubora olmaydi</b> (buning uchun server, HTTPS va Service Worker kerak). Quyidagi eslatmalar sahifa ochiq turganda ishlaydi. Telefonda ishonchli signal uchun «Kalendarga yuklash» tugmasidan foydalaning.</div>
+ <div class="grid">${card('c7','Eslatmalar',`<p>Holat: ${P[perm]}</p><div class="btns" style="margin:10px 0"><button class="pri" data-act="perm">Ruxsat berish</button><button data-act="test">Sinab ko'rish</button><button data-act="ics">📅 Kalendarga yuklash (.ics)</button></div>${S.reminders.map(r=>`<div class="row"><input type="checkbox" data-change="remon" data-id="${esc(r.id)}" ${r.on?'checked':''} aria-label="Yoqish"><span class="grow">${esc(r.title)}${r.id==='weekly'?' <span class="tag">yakshanba</span>':''}</span><input type="time" data-change="remtime" data-id="${esc(r.id)}" value="${esc(r.time)}" style="width:120px" aria-label="Vaqt"></div>`).join('')}`)}
+ ${card('c5','Maqsad va ma’lumotlar',`<form class="f" data-form="exam"><label>IELTS maqsad sanasi<input type="date" name="exam" value="${esc(S.exam)}" required min="${today()}"></label><button class="pri">Saqlash</button></form><div class="btns" style="margin-top:18px"><button data-act="export">⬇ Zaxira nusxa</button><label class="btn">⬆ Tiklash<input type="file" accept=".json,application/json" data-change="import" hidden></label><button class="del" data-act="wipe">Hammasini o'chirish</button></div><p class="mute" style="margin-top:14px">Ma'lumotlar faqat shu brauzerda saqlanadi; qurilmalar o'rtasida avtomatik sinxronlanmaydi. Haftada bir marta zaxira oling.</p>`)}</div>`;
+}};
+
+function practice(k){
+ const l=S.logs[k],R=k==='reading',a=acc(k);
+ return `<div class="grid">${stat('Aniqlik',a===null?'—':a+'%')}${stat(R?'Passage':'Section',sum(l.map(x=>x.units)),'tugatilgan')}${stat('Savollar',sum(l.map(x=>x.total)))}${stat('To‘g‘ri javob',sum(l.map(x=>x.correct)))}</div>
+ <div class="grid">${card('c5',R?'Reading mashqi':'Listening mashqi',`<form class="f" data-form="practice" data-k="${k}"><label class="wide">Manba / test nomi<input name="title" required maxlength="120" placeholder="Cambridge IELTS 19, Test 1"></label><label>${R?'Passage soni':'Section soni'}<input type="number" name="units" min="1" max="${R?3:4}" value="1" required></label><label>Savollar<input type="number" name="total" min="1" max="40" required></label><label>To'g'ri<input type="number" name="correct" min="0" max="40" required></label><button class="pri">Saqlash</button></form>`)}
+ ${card('c7','Tarix',l.slice().reverse().map(x=>`<div class="row"><span class="grow">${esc(x.title)}<br><span class="mute">${short(x.date)} · ${x.units} ${R?'passage':'section'}</span></span><b>${x.correct}/${x.total}</b>${del(k,x.id)}</div>`).join('')||empty('Birinchi mashqni kiriting.'))}</div>
+ <button data-act="tab" data-v="errors">Xatolarni tahlil qilish →</button>`;
+}
+function writing(){
+ const d=S.draft,n=words(d.text),min=d.task==='1'?150:250;
+ return `<div class="grid">${card('c7','Yangi yozma ish',`<form class="f" data-form="essay"><label>Vazifa<select name="task" data-change="wtask"><option value="1" ${d.task==='1'?'selected':''}>Task 1 (150+ so'z)</option><option value="2" ${d.task==='2'?'selected':''}>Task 2 (250+ so'z)</option></select></label><label>Taxminiy band<input type="number" name="band" min="0" max="9" step="0.5" value="${esc(d.band)}" data-input="wband"></label><label class="wide">Savol<input name="prompt" required maxlength="500" value="${esc(d.prompt)}" data-input="wprompt"></label><label class="wide">Matn<textarea name="text" required style="min-height:300px" data-input="wtext">${esc(d.text)}</textarea></label><span id="wc" class="${n>=min?'g':'a'}">${n} / ${min} so'z</span><button class="pri">Tarixga saqlash</button></form>`)}
+ ${card('c5','Yozuvlar tarixi',S.writing.slice().reverse().map(x=>`<div class="row"><details class="grow"><summary>Task ${esc(x.task)} · ${short(x.date)} · ${x.words} so'z ${x.band!==''?'· band '+esc(x.band):''}</summary><p><b>${esc(x.prompt)}</b></p><p>${esc(x.text)}</p></details>${del('writing',x.id)}</div>`).join('')||empty('Hali yozma ish yo‘q.'))}</div>`;
+}
+function speaking(){
+ const c=[['fluency','Fluency'],['lexis','Lexis'],['grammar','Grammar'],['pron','Pronunciation']];
+ return `<div class="grid">${card('c5','Mavzular to‘plami',`<div class="tabs">${['1','2','3'].map(p=>`<button class="sm ${topicPart===p?'pri':''}" data-act="part" data-v="${p}">Part ${p}</button>`).join('')}</div>${S.topics[topicPart].map((x,i)=>`<div class="row"><span class="grow">${esc(x)}</span>${del('topic',i)}</div>`).join('')}<form class="f" data-form="topic" style="margin-top:10px"><input name="title" placeholder="Yangi mavzu" required maxlength="200"><button>Qo'shish</button></form>`)}
+ ${card('c7','Mashqni baholash',`<form class="f" data-form="speak"><label class="wide">Mavzu (Part ${topicPart})<select name="topic" required>${S.topics[topicPart].map(x=>`<option>${esc(x)}</option>`).join('')}</select></label>${c.map(([k,n])=>`<label>${n}<input type="number" name="${k}" min="0" max="9" step="0.5" required></label>`).join('')}<label class="wide">Izoh<input name="note" maxlength="300"></label><button class="pri">Saqlash</button></form><p class="mute" style="margin-top:8px">Bu o'z-o'zini baholash, rasmiy band emas.</p>`)}</div>
+ ${card('','Mashqlar tarixi',S.speaking.slice().reverse().map(x=>`<div class="row"><span class="grow">Part ${esc(x.part)} · ${esc(x.topic)}<br><span class="mute">${short(x.date)} ${esc(x.note)}</span></span><b>≈ ${x.score}</b>${del('speaking',x.id)}</div>`).join('')||empty('Hali mashq yo‘q.'))}`;
+}
+function errorsView(){
+ return `<div class="grid">${card('c5','Yangi xato',`<form class="f" data-form="error"><label>Bo'lim<select name="skill"><option>Reading</option><option>Listening</option><option>Writing: grammar</option><option>Writing: vocabulary</option><option>Speaking</option></select></label><label class="wide">Xatoyim<input name="wrong" required maxlength="300"></label><label class="wide">To'g'risi<input name="right" required maxlength="300"></label><label class="wide">Nega xato bo'ldi?<input name="why" maxlength="300"></label><button class="pri">Qo'shish</button></form>`)}
+ ${card('c7','Xato daftari',S.errors.slice().reverse().map(x=>`<div class="row ${x.fixed?'done':''}"><input type="checkbox" data-change="fixed" data-id="${esc(x.id)}" ${x.fixed?'checked':''} aria-label="Tuzatildi"><span class="grow"><span class="tag">${esc(x.skill)}</span><br><span class="r">${esc(x.wrong)}</span> → <span class="g">${esc(x.right)}</span><br><span class="mute">${esc(x.why)}</span></span>${del('errors',x.id)}</div>`).join('')||empty('Xatolar shu yerda yig‘iladi.'))}</div>`;
+}
+
+/* ============ Render ============ */
+const page=()=>{const p=location.hash.slice(1);return V[p]?p:'dashboard'};
+function render(){
+ ensureDays();
+ const p=page();
+ $('#nav').innerHTML=Object.entries(PAGES).map(([k,n])=>`<a href="#${k}" class="${k===p?'on':''}" ${k===p?'aria-current="page"':''}><svg viewBox="0 0 24 24">${ICON[k]}</svg>${n}</a>`).join('');
+ $('#view').innerHTML=V[p]();
+}
+function refresh(){save();const y=scrollY;const v=$('#view');v.style.animation='none';render();scrollTo(0,y)}
+
+/* ============ Bildirishnomalar ============ */
+let audio;
+function unlockAudio(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}
+function beep(){
+ if(!audio)return;
+ [0,.35,.7].forEach(t=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.2,audio.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+t+.25);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.26)});
+}
+function toast(msg){const e=document.createElement('div');e.className='toast';e.textContent=msg;$('#toasts').append(e);setTimeout(()=>e.remove(),6000)}
+function notify(title,body){
+ toast(title+' — '+body);
+ if('Notification' in window&&Notification.permission==='granted'){
+  try{new Notification(title,{body});return true}catch(e){return false}
+ }
+ return false;
+}
+function checkReminders(){
+ const n=new Date(),now=n.getHours()*60+n.getMinutes(),t=today();
+ for(const r of S.reminders){
+  const [h,m]=r.time.split(':').map(Number),diff=now-(h*60+m);
+  if(!r.on||diff<0||diff>10||S.fired[r.id]===t)continue;
+  if(r.id==='weekly'&&n.getDay()!==0)continue;
+  const s=dayStat(t);
+  if(r.id==='finish'&&s&&s.done===s.total)continue;
+  S.fired[r.id]=t;save();
+  let body=r.body;
+  if(r.id==='weekly')body='7 kunda o‘rtacha '+Math.round(sum(lastDays(7).map(d=>dayStat(d)?.p||0))/7)+'% bajarildi.';
+  notify(r.title,body);beep();
+ }
+}
+
+/* ============ Taymerlar ============ */
+function pause(k){
+ const t=S.timers[k];if(!t.since)return;
+ const d=iso(new Date(t.since)),el=Math.min((Date.now()-t.since)/1000,left(k,true));
+ t.used[d]=(t.used[d]||0)+el;t.since=null;
+}
+function tick(){
+ for(const k in APPS){
+  const t=S.timers[k];
+  if(t.since&&left(k)<=0){
+   const end=new Date(t.since+left(k,true)*1000);
+   pause(k);
+   t.sessions.push({date:iso(end),time:pad(end.getHours())+':'+pad(end.getMinutes())});
+   save();beep();
+   const msg=APPS[k].name+' uchun '+APPS[k].min+' daqiqa tugadi. Ilovani yoping.';
+   notify('Vaqt tugadi',msg);
+   $('#dlgT').textContent='⏰ Vaqt tugadi';$('#dlgB').textContent=msg;
+   if(!$('#dlg').open)$('#dlg').showModal();
+   if(page()==='control')render();
+  }
+  const el=$('#time-'+k);
+  if(el){el.textContent=mmss(left(k));$('#ring-'+k).style.setProperty('--p',100-left(k)/(APPS[k].min*60)*100)}
+  if(t.since)document.title=mmss(left(k))+' · '+APPS[k].name;
+ }
+ if(!Object.values(S.timers).some(t=>t.since))document.title='PROJECT ALBERTA';
+}
+
+/* ============ Fayllar ============ */
+function download(name,text,type){
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));
+ a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+function makeICS(){
+ const c=s=>s.replace(/-|:/g,''),txt=s=>s.replace(/([\\;,])/g,'\\$1');
+ const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Project Alberta//UZ'];
+ for(const r of S.reminders.filter(r=>r.on)){
+  const weekly=r.id==='weekly';let d=today();
+  if(weekly)while(parse(d).getDay()!==0)d=addDays(d,1);
+  out.push('BEGIN:VEVENT','UID:'+r.id+'@project-alberta','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),
+  'DTSTART:'+c(d)+'T'+c(r.time)+'00','DURATION:PT15M',
+  'RRULE:FREQ='+(weekly?'WEEKLY;BYDAY=SU':'DAILY')+';UNTIL='+c(S.exam)+'T235959',
+  'SUMMARY:'+txt(r.title),'DESCRIPTION:'+txt(r.body),
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+txt(r.title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');
+ }
+ out.push('END:VCALENDAR');return out.join('\r\n')+'\r\n';
+}
+
+/* ============ Lug'at ============ */
+const SEED=`analyse|tahlil qilmoq|Researchers analyse the data carefully.
+approach|yondashuv|We need a different approach to this problem.
+assess|baholamoq|The test assesses four language skills.
+benefit|foyda|Regular reading has a clear benefit.
+consequence|oqibat|Pollution has serious consequences.
+contribute|hissa qo'shmoq|Exercise contributes to good health.
+crucial|hal qiluvchi|Sleep is crucial for memory.
+decline|pasayish|There was a sharp decline in sales.
+demonstrate|ko'rsatib bermoq|The graph demonstrates a clear trend.
+environment|atrof-muhit|We must protect the environment.
+evidence|dalil|There is strong evidence for this theory.
+factor|omil|Cost is an important factor.
+significant|sezilarli|There was a significant rise in prices.
+increase|ko'paymoq|The population continues to increase.
+maintain|saqlab turmoq|It is hard to maintain concentration.
+obtain|qo'lga kiritmoq|She obtained a degree in engineering.
+policy|siyosat, qoida|The government introduced a new policy.
+require|talab qilmoq|This course requires daily practice.
+resource|resurs, manba|Water is a valuable resource.
+sustainable|barqaror|Cities need sustainable transport.`;
+function addWord(word,uz,pron,ex){
+ if(S.words.some(w=>w.word.toLowerCase()===word.toLowerCase()))return false;
+ S.words.push({id:uid(),word,uz,pron,ex,level:0,added:today(),due:today()});return true;
+}
+
+/* ============ Hodisalar ============ */
+const ACT={
+ planview:b=>{planView=b.dataset.v;render()},
+ tab:b=>{tab=b.dataset.v;render()},
+ part:b=>{topicPart=b.dataset.v;render()},
+ reveal:()=>{reveal=true;render()},
+ say:b=>{const w=S.words.find(x=>x.id===b.dataset.id);if(!('speechSynthesis' in window))return toast('Bu brauzerda ovoz yo‘q');const u=new SpeechSynthesisUtterance(w.word);u.lang='en-GB';speechSynthesis.cancel();speechSynthesis.speak(u)},
+ grade:b=>{
+  const w=S.words.find(x=>x.id===b.dataset.id);
+  w.level=b.dataset.ok==='1'?Math.min(w.level+1,5):0;
+  w.due=addDays(today(),[1,1,3,7,14,30][w.level]);
+  reveal=false;refresh();
+ },
+ seed:()=>{let n=0;SEED.split('\n').forEach(l=>{const [w,u,e]=l.split('|');if(addWord(w,u,'',e))n++});toast(n+" ta so'z qo'shildi");refresh()},
+ del:b=>{
+  if(!confirm("O'chirilsinmi?"))return;
+  const {list,id}=b.dataset;
+  if(list==='topic')S.topics[topicPart].splice(+id,1);
+  else if(list==='reading'||list==='listening')S.logs[list]=S.logs[list].filter(x=>x.id!==id);
+  else S[list]=S[list].filter(x=>x.id!==id);
+  if(list==='tasks')syncToday();
+  refresh();
+ },
+ start:b=>{
+  unlockAudio();const k=b.dataset.k;
+  for(const o in APPS)pause(o);
+  if(left(k)>0)S.timers[k].since=Date.now();
+  refresh();
+ },
+ pause:b=>{pause(b.dataset.k);refresh()},
+ reset:b=>{
+  const k=b.dataset.k;
+  if(!confirm('Bugungi taymer qayta boshlansinmi? Tarixdagi sarflangan vaqt o‘chmaydi.'))return;
+  pause(k);S.timers[k].offset[today()]=S.timers[k].used[today()]||0;refresh();
+ },
+ perm:async()=>{
+  unlockAudio();
+  if(!('Notification' in window))return toast('Bu brauzer bildirishnomani qo‘llamaydi');
+  await Notification.requestPermission();render();
+ },
+ test:()=>{unlockAudio();beep();if(!notify('PROJECT ALBERTA','Sinov eslatmasi'))toast('Tizim bildirishnomasi chiqmadi: ruxsat yo‘q yoki brauzer qo‘llamaydi.')},
+ ics:()=>{if(!S.reminders.some(r=>r.on))return toast('Kamida bitta eslatmani yoqing');download('alberta-eslatmalar.ics',makeICS(),'text/calendar')},
+ export:()=>download('alberta-zaxira-'+today()+'.json',JSON.stringify(S,null,1),'application/json'),
+ wipe:()=>{if(confirm('Barcha ma’lumot butunlay o‘chadi. Davom etasizmi?')){S=fresh();refresh()}}
+};
+const FORM={
+ addtask:(d)=>{if(d.end<=d.start)return 'Tugash vaqti boshlanishdan keyin bo‘lsin';S.tasks.push({id:uid(),...d});syncToday()},
+ edittask:(d,f)=>{if(d.end<=d.start)return 'Tugash vaqti boshlanishdan keyin bo‘lsin';Object.assign(S.tasks.find(t=>t.id===f.dataset.id),d);toast('Saqlandi')},
+ practice:(d,f)=>{
+  const c=+d.correct,t=+d.total;if(c>t)return 'To‘g‘ri javoblar savollar sonidan ko‘p bo‘lmasin';
+  S.logs[f.dataset.k].push({id:uid(),date:today(),title:d.title,units:+d.units,total:t,correct:c});
+ },
+ essay:d=>{S.writing.push({id:uid(),date:today(),task:d.task,prompt:d.prompt,text:d.text,band:d.band,words:words(d.text)});S.draft={task:d.task,prompt:'',text:'',band:''};toast('Tarixga saqlandi')},
+ speak:d=>{S.speaking.push({id:uid(),date:today(),part:topicPart,topic:d.topic,note:d.note,score:half((+d.fluency+ +d.lexis+ +d.grammar+ +d.pron)/4)})},
+ topic:d=>{S.topics[topicPart].push(d.title)},
+ error:d=>{S.errors.push({id:uid(),date:today(),fixed:false,...d})},
+ word:d=>{if(!addWord(d.word,d.uz,d.pron,d.ex))return 'Bu so‘z allaqachon bor'},
+ band:d=>{S.bands.push({id:uid(),date:today(),reading:+d.reading,listening:+d.listening,writing:+d.writing,speaking:+d.speaking})},
+ mile:d=>{S.milestones.push({id:uid(),done:false,...d})},
+ exam:d=>{S.exam=d.exam;toast('Saqlandi')}
+};
+const CHANGE={
+ task:e=>{S.days[today()].done[e.dataset.id]=e.checked;refresh()},
+ check:e=>{S.checks[e.dataset.id]=e.checked;refresh()},
+ mile:e=>{S.milestones.find(x=>x.id===e.dataset.id).done=e.checked;refresh()},
+ fixed:e=>{S.errors.find(x=>x.id===e.dataset.id).fixed=e.checked;refresh()},
+ wtask:e=>{S.draft.task=e.value;refresh()},
+ remon:e=>{S.reminders.find(r=>r.id===e.dataset.id).on=e.checked;save()},
+ remtime:e=>{const r=S.reminders.find(x=>x.id===e.dataset.id);if(!e.value)return;r.time=e.value;delete S.fired[r.id];save()},
+ import:async e=>{
+  const file=e.files[0];if(!file)return;
+  const backup=S;
+  try{
+   const d=JSON.parse(await file.text());
+   if(!valid(d))throw 0;
+   if(!confirm('Joriy ma’lumotlar zaxira bilan almashtirilsinmi?'))return;
+   S=Object.assign(fresh(),d);render();save();toast('Ma’lumot tiklandi');
+  }catch(x){S=backup;render();toast('Fayl yaroqsiz')}
+ }
+};
+const INPUT={
+ note:e=>{S.days[today()].note=e.value;save()},
+ wprompt:e=>{S.draft.prompt=e.value;save()},
+ wband:e=>{S.draft.band=e.value;save()},
+ wtext:e=>{S.draft.text=e.value;save();const n=words(e.value),min=S.draft.task==='1'?150:250,c=$('#wc');c.textContent=n+' / '+min+" so'z";c.className=n>=min?'g':'a'},
+ search:e=>{const q=e.value.toLowerCase();document.querySelectorAll('.word').forEach(r=>r.hidden=!r.dataset.q.includes(q))}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act](b)});
+document.addEventListener('change',e=>{const k=e.target.dataset.change;if(k)CHANGE[k](e.target)});
+document.addEventListener('input',e=>{const k=e.target.dataset.input;if(k)INPUT[k](e.target)});
+document.addEventListener('submit',e=>{
+ const f=e.target.closest('[data-form]');if(!f)return;
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(f));
+ for(const k in d){d[k]=d[k].trim();const el=f.elements[k];if(el.required&&!d[k])return toast('Maydonlarni to‘ldiring')}
+ const err=FORM[f.dataset.form](d,f);
+ if(err)return toast(err);
+ refresh();
+});
+addEventListener('hashchange',()=>{reveal=false;render();scrollTo(0,0)});
+addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
+
+/* ============ Ishga tushirish ============ */
+S=load();render();save();
+if(!storageOK)toast('Diqqat: bu rejimda ma’lumot saqlanmaydi.');
+let lastDate=today();
+setInterval(()=>{
+ tick();
+ if(today()!==lastDate){lastDate=today();render();save()}
+},500);
+setInterval(checkReminders,15000);checkReminders();
+</script>
+</body>
+</html>
