@@ -77,6 +77,10 @@ a{color:#93c5fd}
 .toast{background:#141c3d;border:1px solid var(--blue);border-radius:12px;padding:12px 16px;animation:in .3s;box-shadow:0 10px 40px #0008}
 dialog{margin:auto;background:#0e1430;color:var(--text);border:1px solid var(--blue);border-radius:20px;padding:30px;max-width:360px;text-align:center}
 dialog::backdrop{background:#000b}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{width:100%;max-width:340px;display:grid;gap:12px}
+#login .brand{display:block;text-align:center;padding:0 0 8px}
+body.locked aside,body.locked main,body:not(.locked) #login{display:none}
 @media(max-width:1050px){.c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
 @media(max-width:760px){
  aside{top:auto;right:0;width:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line)}
@@ -91,7 +95,14 @@ dialog::backdrop{background:#000b}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="login"><form id="loginForm" class="card" autocomplete="on">
+<div class="brand">PROJECT<b>ALBERTA</b></div>
+<input name="user" placeholder="Login" aria-label="Login" autocomplete="username" autocapitalize="none" required>
+<input name="pass" type="password" placeholder="Parol" aria-label="Parol" autocomplete="current-password" required>
+<p id="loginErr" class="r" role="alert"></p>
+<button class="pri">Kirish</button>
+</form></div>
 <aside><div class="brand">PROJECT<b>ALBERTA</b></div><nav id="nav"></nav></aside>
 <main><div id="view"></div></main>
 <div id="toasts" role="status" aria-live="polite"></div>
@@ -177,12 +188,13 @@ function streak(){
 }
 const dueWords=()=>S.words.filter(w=>w.due<=today());
 const acc=k=>{const l=S.logs[k];return l.length?pct(sum(l.map(x=>x.correct)),sum(l.map(x=>x.total))):null};
+const lim=k=>S.timers[k].limit||APPS[k].min;
 const usedSec=(k,d)=>{const t=S.timers[k];let u=t.used[d]||0;if(d===today()&&t.since)u+=Math.min((Date.now()-t.since)/1000,left(k,true));return u};
 function left(k,committed){
  const t=S.timers[k],d=t.since?iso(new Date(t.since)):today();
  let used=(t.used[d]||0)-(t.offset[d]||0);
  if(!committed&&t.since)used+=(Date.now()-t.since)/1000;
- return Math.max(0,APPS[k].min*60-used);
+ return Math.max(0,lim(k)*60-used);
 }
 
 /* ============ Umumiy UI bo'laklari ============ */
@@ -262,9 +274,9 @@ vocab(){
 },
 control(){
  const w=lastDays(7);
- return head('Ekran vaqti nazorati','PUBG va Instagram uchun kunlik limit.')+
+ return head('Ekran vaqti nazorati','PUBG va Instagram uchun vaqtni o‘zingiz belgilang.')+
  `<div class="note">Bu sayt PUBG yoki Instagramni <b>bloklay olmaydi</b>. Taymer faqat vaqtni hisoblaydi. O'yinni ochishdan oldin «Boshlash», yopganda «Pauza» bosing. Haqiqiy blok uchun telefondagi Digital Wellbeing yoki Screen Time sozlamasidan foydalaning.</div>
- <div class="grid">${Object.entries(APPS).map(([k,a])=>{const t=S.timers[k];return card('c6',a.name+' · '+a.min+' daqiqa',`<div class="ring lg" id="ring-${k}" style="--p:${100-left(k)/(a.min*60)*100}"><span id="time-${k}">${mmss(left(k))}</span></div><div class="btns" style="justify-content:center;margin:16px 0"><button class="pri" data-act="start" data-k="${k}" ${t.since||left(k)<=0?'disabled style="opacity:.4"':''}>Boshlash</button><button data-act="pause" data-k="${k}">Pauza</button><button data-act="reset" data-k="${k}">Reset</button></div><div class="label">Oxirgi 7 kun, daqiqa</div>${bars(w,w.map(d=>Math.round(usedSec(k,d)/60)),0,' daq')}<div class="label" style="margin-top:14px">Tugagan sessiyalar</div>${t.sessions.slice(-5).reverse().map(x=>`<div class="row"><span class="grow">${short(x.date)} ${esc(x.time)}</span><span class="tag">limit tugadi</span></div>`).join('')||empty('Hali yo‘q')}`)}).join('')}</div>`;
+ <div class="grid">${Object.entries(APPS).map(([k,a])=>{const t=S.timers[k];return card('c6',a.name+' · '+lim(k)+' daqiqa',`<div class="ring lg" id="ring-${k}" style="--p:${100-left(k)/(lim(k)*60)*100}"><span id="time-${k}">${mmss(left(k))}</span></div><div class="btns" style="justify-content:center;margin:16px 0"><button class="pri" data-act="start" data-k="${k}" ${t.since||left(k)<=0?'disabled style="opacity:.4"':''}>Boshlash</button><button data-act="pause" data-k="${k}">Pauza</button><button data-act="reset" data-k="${k}">Reset</button></div><form class="f" data-form="limit" data-k="${k}" style="margin-bottom:16px"><label>Daqiqani qo'lda yozing<input type="number" name="min" min="1" max="240" step="1" value="${lim(k)}" required></label><button>O'rnatish</button></form><div class="label">Oxirgi 7 kun, daqiqa</div>${bars(w,w.map(d=>Math.round(usedSec(k,d)/60)),0,' daq')}<div class="label" style="margin-top:14px">Tugagan sessiyalar</div>${t.sessions.slice(-5).reverse().map(x=>`<div class="row"><span class="grow">${short(x.date)} ${esc(x.time)}</span><span class="tag">limit tugadi</span></div>`).join('')||empty('Hali yo‘q')}`)}).join('')}</div>`;
 },
 alberta(){
  const cur=['reading','listening','writing','speaking'],b=S.bands[S.bands.length-1];
@@ -306,7 +318,7 @@ settings(){
  return head('Sozlamalar','Eslatmalar, maqsad sanasi va zaxira nusxa.')+
  `<div class="note">Bitta HTML fayl sayt <b>yopiq paytda push yubora olmaydi</b> (buning uchun server, HTTPS va Service Worker kerak). Quyidagi eslatmalar sahifa ochiq turganda ishlaydi. Telefonda ishonchli signal uchun «Kalendarga yuklash» tugmasidan foydalaning.</div>
  <div class="grid">${card('c7','Eslatmalar',`<p>Holat: ${P[perm]}</p><div class="btns" style="margin:10px 0"><button class="pri" data-act="perm">Ruxsat berish</button><button data-act="test">Sinab ko'rish</button><button data-act="ics">📅 Kalendarga yuklash (.ics)</button></div>${S.reminders.map(r=>`<div class="row"><input type="checkbox" data-change="remon" data-id="${esc(r.id)}" ${r.on?'checked':''} aria-label="Yoqish"><span class="grow">${esc(r.title)}${r.id==='weekly'?' <span class="tag">yakshanba</span>':''}</span><input type="time" data-change="remtime" data-id="${esc(r.id)}" value="${esc(r.time)}" style="width:120px" aria-label="Vaqt"></div>`).join('')}`)}
- ${card('c5','Maqsad va ma’lumotlar',`<form class="f" data-form="exam"><label>IELTS maqsad sanasi<input type="date" name="exam" value="${esc(S.exam)}" required min="${today()}"></label><button class="pri">Saqlash</button></form><div class="btns" style="margin-top:18px"><button data-act="export">⬇ Zaxira nusxa</button><label class="btn">⬆ Tiklash<input type="file" accept=".json,application/json" data-change="import" hidden></label><button class="del" data-act="wipe">Hammasini o'chirish</button></div><p class="mute" style="margin-top:14px">Ma'lumotlar faqat shu brauzerda saqlanadi; qurilmalar o'rtasida avtomatik sinxronlanmaydi. Haftada bir marta zaxira oling.</p>`)}</div>`;
+ ${card('c5','Maqsad va ma’lumotlar',`<form class="f" data-form="exam"><label>IELTS maqsad sanasi<input type="date" name="exam" value="${esc(S.exam)}" required min="${today()}"></label><button class="pri">Saqlash</button></form><div class="btns" style="margin-top:18px"><button data-act="logout">Chiqish</button><button data-act="export">⬇ Zaxira nusxa</button><label class="btn">⬆ Tiklash<input type="file" accept=".json,application/json" data-change="import" hidden></label><button class="del" data-act="wipe">Hammasini o'chirish</button></div><p class="mute" style="margin-top:14px">Ma'lumotlar faqat shu brauzerda saqlanadi; qurilmalar o'rtasida avtomatik sinxronlanmaydi. Haftada bir marta zaxira oling.</p>`)}</div>`;
 }};
 
 function practice(k){
@@ -386,14 +398,14 @@ function tick(){
    pause(k);
    t.sessions.push({date:iso(end),time:pad(end.getHours())+':'+pad(end.getMinutes())});
    save();beep();
-   const msg=APPS[k].name+' uchun '+APPS[k].min+' daqiqa tugadi. Ilovani yoping.';
+   const msg=APPS[k].name+' uchun '+lim(k)+' daqiqa tugadi. Ilovani yoping.';
    notify('Vaqt tugadi',msg);
    $('#dlgT').textContent='⏰ Vaqt tugadi';$('#dlgB').textContent=msg;
    if(!$('#dlg').open)$('#dlg').showModal();
    if(page()==='control')render();
   }
   const el=$('#time-'+k);
-  if(el){el.textContent=mmss(left(k));$('#ring-'+k).style.setProperty('--p',100-left(k)/(APPS[k].min*60)*100)}
+  if(el){el.textContent=mmss(left(k));$('#ring-'+k).style.setProperty('--p',100-left(k)/(lim(k)*60)*100)}
   if(t.since)document.title=mmss(left(k))+' · '+APPS[k].name;
  }
  if(!Object.values(S.timers).some(t=>t.since))document.title='PROJECT ALBERTA';
@@ -447,6 +459,7 @@ function addWord(word,uz,pron,ex){
 
 /* ============ Hodisalar ============ */
 const ACT={
+ logout:()=>{try{sessionStorage.removeItem(AKEY)}catch(e){}location.hash='';lock(true)},
  planview:b=>{planView=b.dataset.v;render()},
  tab:b=>{tab=b.dataset.v;render()},
  part:b=>{topicPart=b.dataset.v;render()},
@@ -504,6 +517,7 @@ const FORM={
  word:d=>{if(!addWord(d.word,d.uz,d.pron,d.ex))return 'Bu so‘z allaqachon bor'},
  band:d=>{S.bands.push({id:uid(),date:today(),reading:+d.reading,listening:+d.listening,writing:+d.writing,speaking:+d.speaking})},
  mile:d=>{S.milestones.push({id:uid(),done:false,...d})},
+ limit:(d,f)=>{const k=f.dataset.k;pause(k);S.timers[k].limit=+d.min;S.timers[k].offset[today()]=S.timers[k].used[today()]||0;toast(APPS[k].name+': '+d.min+' daqiqa o‘rnatildi')},
  exam:d=>{S.exam=d.exam;toast('Saqlandi')}
 };
 const CHANGE={
@@ -546,6 +560,19 @@ document.addEventListener('submit',e=>{
 });
 addEventListener('hashchange',()=>{reveal=false;render();scrollTo(0,0)});
 addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
+
+/* ============ Kirish ============ */
+/* Faqat brauzer ichidagi qulf: haqiqiy himoya uchun server kerak */
+const hash=t=>{let h=2166136261;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16)};
+const AUTH=hash('baxrom:baxrom2011'),AKEY=KEY+'.auth';
+function lock(on){document.body.classList.toggle('locked',on)}
+$('#loginForm').addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target;
+ if(hash(f.user.value.trim().toLowerCase()+':'+f.pass.value)!==AUTH){$('#loginErr').textContent="Login yoki parol noto'g'ri";return}
+ try{sessionStorage.setItem(AKEY,AUTH)}catch(x){}
+ f.reset();$('#loginErr').textContent='';unlockAudio();lock(false);
+});
+try{lock(sessionStorage.getItem(AKEY)!==AUTH)}catch(x){}
 
 /* ============ Ishga tushirish ============ */
 S=load();render();save();
